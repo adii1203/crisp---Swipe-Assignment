@@ -100,6 +100,8 @@ const CollectMissingData = ({
       );
     }
     setInput("");
+    handleSave();
+    handleSubmit();
   };
 
   return (
