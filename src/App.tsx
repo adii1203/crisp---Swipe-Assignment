@@ -1,35 +1,42 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-
+import { Button } from "./components/ui/button";
+import {} from "lucide-react";
+import IntervieweePage from "./page/IntervieweePage";
+import InterviewerPage from "./page/InterviewerPage";
+import React from "react";
 function App() {
-  const [count, setCount] = useState(0)
-
+  const [isChatOpen, setIsChatOpen] = React.useState(true);
   return (
     <>
       <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+        <header>
+          <div className="bg-blue-600 h-28 flex items-center justify-center">
+            <div className="flex gap-4">
+              <Button
+                onClick={() => setIsChatOpen(true)}
+                className="bg-blue-900 hover:bg-blue-950 rounded-xl cursor-pointer"
+                type="button"
+                variant={"default"}>
+                chat
+              </Button>
+              <Button
+                onClick={() => setIsChatOpen(false)}
+                className="bg-blue-900 hover:bg-blue-950 rounded-xl cursor-pointer"
+                type="button"
+                variant={"default"}>
+                dashboard
+              </Button>
+            </div>
+          </div>
+        </header>
+
+        <main>
+          <div className="">
+            {isChatOpen ? <IntervieweePage /> : <InterviewerPage />}
+          </div>
+        </main>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
